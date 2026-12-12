@@ -144,8 +144,7 @@ FFD is best in every distribution, in about 30 ms. The MIP (10 s limit) found **
 
 Summed over 100 instances, naive stacking needs **968** containers, EP **320** (**+202 %**). The same EP *without rotation* needs only +10.3 % more than with it — so most of the gap is the algorithm returning to fill gaps. The three EP sort orders differ by about 2.5 %. The price is time: up to ~4.5 s (median) at 500 items in pure Python, versus under a millisecond for stacking.
 
-<!-- demo GIF: save a ~10 s screen capture of results/html/anim_naive_vs_ep_default.html as docs/demo/naive_vs_ep.gif, then replace this comment with:
-![The same 60 items, stacked naively (left, 4 containers) and by Extreme Point (right, 1 container)](docs/demo/naive_vs_ep.gif) -->
+![The same 60 items, stacked naively (left, 4 containers) and by Extreme Point (right, 1 container)](docs/demo/naive_vs_ep.gif)
 
 
 ### 5.5 What loading rules cost
@@ -170,8 +169,7 @@ Support threshold sensitivity: 50 % → +2.5 %, 70 % → +5.0 %, 90 % → +8.1 %
 | One sort order only | 51.6–55.5 % | 35.5–48.5 % | 1.45–1.58 |
 | **Multi-start (3 orders)** | **47.0 %** | **55.0 %** | 2.24 |
 
-<!-- demo GIF: save a ~10 s screen capture of results/html/anim_boxes_default.html as docs/demo/box_search.gif, then replace this comment with:
-![Box search for one order: one sort order fails (red item), the next one fits the same box](docs/demo/box_search.gif) -->
+![Box search for one order: the naive rule climbs to a large box, the recommendation tries sort orders until one fits a small box](docs/demo/box_search.gif)
 
 ## 6. Trade-offs
 
@@ -226,6 +224,7 @@ pytest                                    # 87 tests
 python -m experiments.exp_a               # ~1 h (add --quick for ~5 min)
 python -m experiments.exp_b && python -m experiments.exp_c
 python -m experiments.summary             # writes results/summary.md
+python -m experiments.make_gifs           # the two demo GIFs in docs/demo/
 ```
 
 ```
