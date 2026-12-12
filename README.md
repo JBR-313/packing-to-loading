@@ -2,9 +2,14 @@
 
 *A measured comparison of naive, textbook and industrial bin-packing algorithms — from 1D numbers to 3D parcels with real loading rules.*
 
-- **Author:** Jaehyeong Jeon (전재형) · DCCS309 Algorithms, Group A1
+![The same 60 items, stacked naively (left, 4 containers) and by Extreme Point (right, 1 container)](docs/demo/naive_vs_ep.gif)
+
+*The same 60 parcels: naive layer stacking needs 4 containers, Extreme Point needs 1 (§5.4).*
+
+- **Author:** Jaehyeong Jeon (전재형), 2021270646 · DCCS309 Algorithms, Group A1
 - **Presentation video:** https://www.youtube.com/watch?v=pypDP-9qwCw
 - **Interactive results (animations, 3D viewers):** https://jbr-313.github.io/A1-bin-packing/
+- **Tech stack:** Python · Google OR-Tools (SCIP) · pytest · matplotlib · plotly · GitHub Pages
 
 ---
 
@@ -144,8 +149,6 @@ FFD is best in every distribution, in about 30 ms. The MIP (10 s limit) found **
 
 Summed over 100 instances, naive stacking needs **968** containers, EP **320** (**+202 %**). The same EP *without rotation* needs only +10.3 % more than with it — so most of the gap is the algorithm returning to fill gaps. The three EP sort orders differ by about 2.5 %. The price is time: up to ~4.5 s (median) at 500 items in pure Python, versus under a millisecond for stacking.
 
-![The same 60 items, stacked naively (left, 4 containers) and by Extreme Point (right, 1 container)](docs/demo/naive_vs_ep.gif)
-
 
 ### 5.5 What loading rules cost
 
@@ -175,7 +178,7 @@ Support threshold sensitivity: 50 % → +2.5 %, 70 % → +5.0 %, 90 % → +8.1 %
 
 | If you need… | Use | Because (measured) |
 |---|---|---|
-| A proof of optimality, *n* ≲ 20 | Bitmask DP | exact to *n* = 24; exhaustive search stops at 10 |
+| A proof of optimality, *n* ≲ 20 | Bitmask DP | exact to *n* = 24; exhaustive search’s last solved *n* = 10 |
 | Optimality on “easy” data | MIP solver | proves 200 small items; fails at 100 uniform ones |
 | Speed and near-optimal quality at scale | FFD | 1.006× L at 10,000 items in 30 ms |
 | Online decisions (no sorting possible) | Best Fit | best of the online rules (1.015× L) |
