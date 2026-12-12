@@ -3,7 +3,7 @@
 *A measured comparison of naive, textbook and industrial bin-packing algorithms — from 1D numbers to 3D parcels with real loading rules.*
 
 **Author:** Jaehyeong Jeon (전재형) · DCCS309 Algorithms, Group A1
-**Presentation video:** [VIDEO_URL]
+**Presentation video:** https://www.youtube.com/watch?v=pypDP-9qwCw
 **Interactive results (animations, 3D viewers):** https://jbr-313.github.io/A1-bin-packing/
 
 ---
@@ -144,6 +144,10 @@ FFD is best in every distribution, in about 30 ms. The MIP (10 s limit) found **
 
 Summed over 100 instances, naive stacking needs **968** containers, EP **320** (**+202 %**). The same EP *without rotation* needs only +10.3 % more than with it — so most of the gap is the algorithm returning to fill gaps. The three EP sort orders differ by about 2.5 %. The price is time: up to ~4.5 s (median) at 500 items in pure Python, versus under a millisecond for stacking.
 
+<!-- demo GIF: save a ~10 s screen capture of results/html/anim_naive_vs_ep_default.html as docs/demo/naive_vs_ep.gif, then replace this comment with:
+![The same 60 items, stacked naively (left, 4 containers) and by Extreme Point (right, 1 container)](docs/demo/naive_vs_ep.gif) -->
+
+
 ### 5.5 What loading rules cost
 
 ![Extra containers caused by loading rules](results/figures/exp_c_constraint_cost_default.png)
@@ -165,6 +169,9 @@ Support threshold sensitivity: 50 % → +2.5 %, 70 % → +5.0 %, 90 % → +8.1 %
 | Naive box choice | 86.7 % | 0.5 % | 2.84 |
 | One sort order only | 51.6–55.5 % | 35.5–48.5 % | 1.45–1.58 |
 | **Multi-start (3 orders)** | **47.0 %** | **55.0 %** | 2.24 |
+
+<!-- demo GIF: save a ~10 s screen capture of results/html/anim_boxes_default.html as docs/demo/box_search.gif, then replace this comment with:
+![Box search for one order: one sort order fails (red item), the next one fits the same box](docs/demo/box_search.gif) -->
 
 ## 6. Trade-offs
 
@@ -232,7 +239,13 @@ Details on setup, measurement rules and every assumption: [docs/TECHNICAL.md](do
 
 ## 11. My contribution
 
-[Describe what you personally did in the project: which algorithms or experiments you led, what you decided, and what you learned.]
+I proposed the project and designed the study: the naive / textbook / industrial framing, the fairness rules and the three experiments. I wrote the code base — all 1D and 3D algorithms, the benchmark harness with timeouts and validation, the experiments, the summary generator, the results website and its animations — and prepared the slides and script. After the presentation I ran the follow-up experiments raised in the Q&A (§7), corrected our box-recommendation claim and wrote the answers. My teammates recorded the presentation video and handled the live Q&A.
+
+What I learned:
+
+- **A curve says more than a number.** “Exhaustive search is slow” is obvious; *where* it gives up (n = 11) and that the MIP’s limit depends on the data, not on n, only showed up by sweeping n and distributions.
+- **Validate every answer, not just the tests.** The automatic validator caught a heavy-below bug that no test anticipated: a light item slid under an overhanging heavy one.
+- **State the conditions with every number.** Our 55 % box result was true, but only without loading rules. A classmate’s question turned it into 15.5 %, and the follow-up made the project more honest, not weaker.
 
 ## References
 
